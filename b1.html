@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkinRoot Organic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+:root{
+  --primary:#2F6B4F;
+  --secondary:#E9DCCF;
+  --bg:#ffffff;
+  --card:#f8f8f8;
+  --text:#1c1c1c;
+  --muted:#666;
+  --border:rgba(0,0,0,0.08);
+  --shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+body.dark{
+  --bg:#121212;
+  --card:#1d1d1d;
+  --text:#f5f5f5;
+  --muted:#b5b5b5;
+  --secondary:#252525;
+  --border:rgba(255,255,255,0.08);
+  --shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.4s;
+}
+
+/* HEADER */
+
+header{
+  width:100%;
+  background:var(--bg);
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.navbar{
+  width:90%;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+}
+
+/* LOGO */
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),#6db58d);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:28px;
+  box-shadow:0 6px 18px rgba(47,107,79,0.3);
+  flex-shrink:0;
+}
+
+.logo-text{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.logo-text h2{
+  font-size:26px;
+  color:var(--primary);
+  line-height:1.1;
+}
+
+.logo-text span{
+  font-size:12px;
+  letter-spacing:2px;
+  color:var(--text);
+  margin-top:4px;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:35px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+  position:relative;
+  transition:0.3s;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:var(--primary);
+  transition:0.3s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.nav-links a:hover{
+  color:var(--primary);
+}
+
+/* DROPDOWN */
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-menu{
+  position:absolute;
+  top:42px;
+  left:0;
+  background:var(--card);
+  min-width:180px;
+  border-radius:16px;
+  padding:12px;
+  list-style:none;
+  box-shadow:var(--shadow);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:0.3s;
+}
+
+.dropdown-menu li{
+  margin:8px 0;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:8px 12px;
+  border-radius:10px;
+  position:relative;
+}
+
+.dropdown-menu a::after{
+  content:'';
+  position:absolute;
+  left:12px;
+  bottom:6px;
+  width:0;
+  height:2px;
+  background:var(--primary);
+  transition:0.3s;
+}
+
+.dropdown-menu a:hover::after{
+  width:55%;
+}
+
+.dropdown-menu a:hover{
+  color:#22362b;
+}
+
+.dropdown:hover .dropdown-menu{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+/* RIGHT SIDE */
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.icon-btn,
+.login-btn{
+  border:none;
+  outline:none;
+  cursor:pointer;
+  transition:0.3s;
+  font-family:'Poppins',sans-serif;
+}
+
+.icon-btn{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  font-size:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.icon-btn:hover{
+  transform:translateY(-3px);
+}
+
+.login-btn{
+  padding:12px 28px;
+  border-radius:40px;
+  background:var(--primary);
+  color:#fff;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(47,107,79,0.25);
+}
+
+.login-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* MAIN SPACE */
+
+.main-space{
+  min-height:400px;
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--card);
+  padding:70px 8% 25px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:40px;
+}
+
+/* FOOTER LOGO */
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.footer-box h3{
+  color:var(--primary);
+  margin-bottom:20px;
+  font-size:22px;
+}
+
+.footer-box p,
+.footer-box a{
+  color:var(--text);
+  text-decoration:none;
+  line-height:2;
+  transition:0.3s;
+}
+
+.footer-box a:hover{
+  color:var(--primary);
+  padding-left:6px;
+}
+
+.social-icons{
+  display:flex;
+  gap:12px;
+  margin-top:18px;
+}
+
+.social-icons div{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.social-icons div:hover{
+  transform:translateY(-5px);
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(0,0,0,0.08);
+  margin-top:40px;
+  padding-top:20px;
+  text-align:center;
+  font-size:14px;
+}
+
+body.dark .footer-bottom{
+  border-color:rgba(255,255,255,0.08);
+}
+
+/* MOBILE */
+
+@media(max-width:950px){
+
+  .navbar{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+  }
+}
+
+@media(max-width:600px){
+
+  .login-btn{
+    padding:10px 22px;
+  }
+
+  .footer-logo{
+    justify-content:flex-start;
+  }
+}
+
+
+
+section{
+  padding:60px 10%;
+}
+
+.hero{
+  background:url("images/p.jpg") center/cover;
+  padding:140px 10%;
+  position:relative;
+  color:#fff;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+  position:relative;
+  max-width:700px;
+  z-index:1;
+}
+
+.hero .tag{
+  display:inline-block;
+  background:#2F6B4F;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.hero h1{
+  font-size:42px;
+  margin-bottom:15px;
+  line-height:1.3;
+}
+
+.hero p{
+  font-size:16px;
+  line-height:1.8;
+  opacity:0.9;
+}
+
+.hero-buttons{
+  margin-top:20px;
+  display:flex;
+  gap:10px;
+}
+
+.hero-buttons button{
+  padding:10px 18px;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+.hero-buttons button:first-child{
+  background:#2F6B4F;
+  color:#fff;
+}
+
+.hero-buttons button:last-child{
+  background:#fff;
+  color:#2F6B4F;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  transition:0.3s;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card .content{
+  padding:15px;
+}
+
+/* ARTICLE */
+.article{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  transition:0.3s;
+}
+
+/* SPLIT */
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.list{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  transition:0.3s;
+}
+
+.list img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <nav class="navbar">
+
+    <div class="logo">
+
+      <div class="logo-icon">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+
+      <div class="logo-text">
+        <h2>SkinRoot</h2>
+        <span>ORGANIC SKINCARE</span>
+      </div>
+
+    </div>
+
+    <ul class="nav-links">
+
+      <li class="dropdown">
+
+        <a href="#">
+          Home <i class="fa-solid fa-angle-down"></i>
+        </a>
+
+        <ul class="dropdown-menu">
+          <li><a href="index.html">Home 1</a></li>
+          <li><a href="home.html">Home 2</a></li>
+        </ul>
+
+      </li>
+
+      <li><a href="about.html">About</a></li>
+      <li><a href="service.html">Service</a></li>
+      <li><a href="price.html">Price</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+
+    </ul>
+
+    <div class="nav-actions">
+
+      <button class="icon-btn" id="rtlBtn">RTL</button>
+
+      <button class="icon-btn" id="themeBtn">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+
+      <button class="login-btn">Login</button>
+
+    </div>
+
+  </nav>
+
+</header>
+
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <span class="tag"> SkinRoot Organic | Daily Magazine</span>
+
+    <h1>
+      The Future of Skincare is Natural, Herbal & Chemical-Free
+    </h1>
+
+    <p>
+      Discover how Ayurveda and modern science are shaping a new era of skincare.
+      SkinRoot brings you deep insights, natural remedies, and organic beauty solutions
+      designed for long-term skin health and glow.
+    </p>
+
+    <div class="hero-buttons">
+      <button>Read Latest Articles</button>
+      <button>Explore Products</button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CATEGORY CARDS -->
+<section>
+  <div class="grid">
+
+    <div class="card">
+      <img src="images/b11.png">
+      <div class="content">
+        <h3>Skin Detox Guide</h3>
+        <p>Remove toxins naturally using herbal ingredients and proper skincare routine.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/Aloe.webp">
+      <div class="content">
+        <h3>Aloe Vera Power</h3>
+        <p>Hydration and healing properties for all skin types.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/h1.png">
+      <div class="content">
+        <h3>Herbal Ingredients</h3>
+        <p>Neem, turmeric, and green tea benefits for skin health.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LONG ARTICLE BLOCK 1 -->
+<section>
+  <div class="article">
+
+    <h2> Importance of Natural Skincare</h2>
+
+    <p>
+      Skin is constantly exposed to pollution, UV rays, stress, and artificial chemicals.
+      These elements damage skin cells over time and lead to premature aging.
+    </p>
+
+    <p>
+      Natural skincare works by supporting the skin’s own healing process.
+      Ingredients like aloe vera, neem, and turmeric restore balance and improve hydration.
+    </p>
+
+    <p>
+      Unlike chemical products, natural skincare does not harm the skin barrier.
+      Instead, it strengthens it gradually and improves long-term glow.
+    </p>
+
+  </div>
+</section>
+
+<!-- SPLIT SECTION -->
+<section class="split">
+
+  <div class="list">
+    <img src="images/b13.webp">
+    <h3>Daily Routine</h3>
+    <p>Cleanse, moisturize, protect for healthy skin.</p>
+  </div>
+
+  <div class="list">
+    <img src="images/b14.webp">
+    <h3>Organic Oils</h3>
+    <p>Coconut and almond oils improve natural glow.</p>
+  </div>
+
+</section>
+
+<!-- LONG ARTICLE BLOCK 2 -->
+<section>
+  <div class="article">
+
+    <h2> Why Chemicals Damage Skin</h2>
+
+    <p>
+      Chemical-based skincare often gives instant brightness but damages skin layers over time.
+      Ingredients like parabens and sulfates remove natural oils from the skin.
+    </p>
+
+    <p>
+      This leads to dryness, irritation, and dependency on products.
+      Many users experience long-term sensitivity due to continuous chemical exposure.
+    </p>
+
+    <p>
+      SkinRoot Organic avoids harmful chemicals and uses plant-based alternatives
+      that support skin regeneration naturally.
+    </p>
+
+  </div>
+</section>
+<section>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="images/b5.jfif">
+      <div class="content">
+        <h3>Natural Glow Tips</h3>
+        <p>
+          Daily skincare routine is the foundation of healthy and glowing skin. 
+          When you cleanse your face properly every morning, it removes dirt, oil, and pollution particles.
+        </p>
+        <p>
+          Hydration plays a major role in maintaining skin elasticity. Drinking enough water and using natural moisturizers
+          helps the skin stay soft and smooth throughout the day.
+        </p>
+        <p>
+          Avoiding harsh chemicals allows your skin to breathe naturally. Over time, this improves skin tone and texture.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/b16.jpg">
+      <div class="content">
+        <h3>Skin Therapy</h3>
+
+        <p>
+          Skin therapy is not just about beauty treatments, it is about healing the skin from within.
+          Stress is one of the biggest causes of skin problems like acne and dullness.
+        </p>
+
+        <p>
+          Regular spa treatments help increase blood circulation which improves skin cell regeneration.
+          This leads to a natural healthy glow without using artificial products.
+        </p>
+
+        <p>
+          Natural oils and herbal extracts used in therapy sessions deeply nourish the skin layers.
+        </p>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/b17.jpg">
+      <div class="content">
+        <h3>Organic Cream</h3>
+
+        <p>
+          Organic creams are made using plant-based ingredients that do not harm the skin barrier.
+          Unlike chemical creams, they work slowly but give long-lasting results.
+        </p>
+
+        <p>
+          Ingredients like aloe vera, shea butter, and coconut oil deeply hydrate the skin and improve softness.
+        </p>
+
+        <p>
+          Regular use of organic creams reduces dryness, flakiness, and early aging signs.
+        </p>
+
+      </div>
+    </div>
+
+    <!-- EXTRA CONTENT BLOCKS (to reach 30–40+ paragraphs style) -->
+
+    <div class="card">
+      <img src="images/h1.png">
+      <div class="content">
+        <h3>Skin Protection</h3>
+
+        <p>
+          Skin protection is essential in modern environments where pollution levels are high.
+          UV rays from the sun can damage skin cells and cause premature aging.
+        </p>
+
+        <p>
+          Using sunscreen and natural protective creams helps maintain healthy skin structure.
+        </p>
+
+        <p>
+          Antioxidant-rich ingredients help fight free radicals that damage skin cells.
+        </p>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/b12.jpg">
+      <div class="content">
+        <h3>Face Care Routine</h3>
+
+        <p>
+          A proper face care routine includes cleansing, toning, and moisturizing.
+          This process should be followed daily for best results.
+        </p>
+
+        <p>
+          Natural face washes remove impurities without stripping essential oils from the skin.
+        </p>
+
+        <p>
+          Consistency is more important than expensive products in skincare.
+        </p>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/green-tea.webp">
+      <div class="content">
+        <h3>Herbal Ingredients</h3>
+
+        <p>
+          Herbal ingredients like neem, turmeric, aloe vera, and tulsi have been used for centuries in skincare.
+        </p>
+
+        <p>
+          These ingredients contain antibacterial and anti-inflammatory properties that help reduce acne.
+        </p>
+
+        <p>
+          They also help in improving skin texture and natural glow over time.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MORE LONG ARTICLE BLOCK -->
+<section>
+  <div class="article">
+
+    <h2> Ayurveda + Modern Science</h2>
+
+    
+    <img src="images/b5.jfif" style="width:100%; height:50%; border-radius:10px; margin:15px 0;">
+
+    <p>
+      SkinRoot Organic follows this combined approach where traditional Ayurveda meets modern skincare science for better and safer results.  
+      Herbal ingredients such as neem, turmeric, aloe vera, and sandalwood have been used for thousands of years to treat skin problems naturally.  
+      Neem helps fight acne-causing bacteria and purifies the skin from deep inside pores.  
+      Turmeric reduces inflammation, redness, and supports natural skin healing processes.  
+      Aloe vera provides deep hydration and cooling effects that soothe irritated skin instantly.  
+      Sandalwood helps improve skin tone and reduces dark spots over time.  
+    </p>
+
+    <img src="images/b6.jfif" style="width:50%; height: 50%; border-radius:10px; margin:15px 0;">
+
+    <p>
+      Unlike chemical-based skincare products, herbal formulations do not damage the skin barrier or create dependency.  
+      Instead, they strengthen the skin’s natural defense system gradually and safely.  
+      Skin cells regenerate every 28 to 30 days, and natural skincare supports this cycle effectively.  
+      Ayurveda also emphasizes internal detoxification through diet, hydration, and herbal intake for clearer skin.  
+      Drinking enough water helps maintain skin elasticity and prevents dryness and flakiness.  
+      Healthy nutrition rich in vitamins A, C, and E plays a major role in improving skin glow.  
+    </p>
+
+    <img src="images/b7.jpg" style="width:50%; height:50%; border-radius:10px; margin:15px 0;">
+
+    <p>
+      Vitamin C helps in collagen production which keeps skin firm and youthful.  
+      Collagen levels naturally decrease with age, which is why skincare becomes more important over time.  
+      Herbal skincare helps slow down aging signs without harmful side effects.  
+      Pollution in modern cities is one of the biggest causes of skin damage today.  
+      Dust, smoke, and harmful particles settle on skin and clog pores leading to acne and dullness.  
+      Natural cleansers help remove these impurities without stripping away essential oils.  
+      Chemical cleansers may give instant brightness but often damage skin in the long run.  
+    </p>
+
+    <img src="images/b9.webp" style="width:50%;  height:50%; border-radius:10px; margin:15px 0;">
+
+    <p>
+      SkinRoot believes in slow beauty that focuses on long-term skin health instead of quick cosmetic results.  
+      Proper sleep is also essential for skin repair and regeneration during night cycles.  
+      Stress is another major factor that leads to skin problems like acne, eczema, and pigmentation.  
+      Ayurveda recommends meditation, yoga, and herbal treatments to reduce stress naturally.  
+      Essential oils like lavender and tea tree oil are widely used for calming skin and mind together.  
+      Sun protection is also important even when using natural skincare products.  
+      UV rays can accelerate skin aging and cause dark spots if protection is not used properly.  
+    </p>
+
+    <img src="images/h1.png" style="width:50%;  height:50%; border-radius:10px; margin:15px 0;">
+
+    <p>
+      SkinRoot Organic products are designed to provide both nourishment and protection using natural ingredients.  
+      Over time, consistent herbal skincare leads to smoother, softer, and healthier skin texture.  
+      The goal is not artificial beauty but natural enhancement of skin’s original glow.  
+      Ayurveda teaches that every skin type has a unique constitution that must be treated differently.  
+      Oily skin requires balance, dry skin needs deep hydration, and sensitive skin needs gentle care.  
+      Modern science supports this personalized skincare approach for better effectiveness.  
+      Herbal oils like coconut, almond, and jojoba deeply nourish skin without clogging pores.  
+    </p>
+
+    <img src="images/b14.webp" style="width:50%;  height:50%;border-radius:10px; margin:15px 0;">
+
+    <p>
+      These oils also help repair damaged skin cells and improve elasticity.  
+      Natural skincare is not an instant solution but a long-term investment in skin health.  
+      Consistency is more important than expensive products in achieving good results.  
+      SkinRoot promotes a lifestyle where skincare, nutrition, and wellness work together.  
+      A balanced lifestyle naturally reflects on glowing and healthy skin appearance.  
+      Ayurveda and modern science together create a powerful system for safe skincare solutions.  
+      This combination ensures both effectiveness and long-term safety for all skin types.  
+      By avoiding harmful chemicals, skin becomes stronger and more resilient over time.  
+      Natural skincare also reduces the risk of allergies and irritation.  
+      Herbal formulations are suitable for all age groups and skin conditions.  
+      SkinRoot continues to develop products based on this philosophy of natural healing.  
+      The future of skincare lies in combining ancient wisdom with modern research.  
+      True beauty is achieved when skin is healthy from within and protected from outside damage.  
+      This holistic approach ensures long-lasting glow and confidence in natural appearance.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-container">
+
+    <div class="footer-box">
+
+      <div class="footer-logo">
+
+        <div class="logo-icon">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+
+        <div class="logo-text">
+          <h2>SkinRoot</h2>
+          <span>ORGANIC SKINCARE</span>
+        </div>
+
+      </div>
+
+      <p>
+        Organic skincare and handcrafted soap crafters dedicated to natural beauty,
+        eco-friendly wellness, and premium herbal care.
+      </p>
+
+      <div class="social-icons">
+
+        <div><i class="fa-brands fa-facebook-f"></i></div>
+
+        <div><i class="fa-brands fa-instagram"></i></div>
+
+        <div><i class="fa-brands fa-x-twitter"></i></div>
+
+        <div><i class="fa-brands fa-youtube"></i></div>
+
+      </div>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Quick Links</h3>
+
+      <a href="#">Home</a><br>
+      <a href="#">About Us</a><br>
+      <a href="#">Organic Soaps</a><br>
+      <a href="#">Natural Oils</a><br>
+      <a href="#">Contact</a>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Products</h3>
+
+      <a href="#">Herbal Soap</a><br>
+      <a href="#">Face Serum</a><br>
+      <a href="#">Body Butter</a><br>
+      <a href="#">Essential Oils</a><br>
+      <a href="#">Gift Kits</a>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Contact</h3>
+
+      <p>Email: support@skinroot.com</p>
+
+      <p>Phone: +91 98765 43210</p>
+
+      <p>Location: Karnataka, India</p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 SkinRoot Organic Skincare & Soap Crafters. All Rights Reserved.
+  </div>
+
+</footer>
+
+<script>
+
+const themeBtn = document.getElementById('themeBtn');
+const rtlBtn = document.getElementById('rtlBtn');
+
+/* DARK LIGHT MODE */
+
+themeBtn.onclick = () => {
+
+  document.body.classList.toggle('dark');
+
+  if(document.body.classList.contains('dark')){
+    themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+  }
+  else{
+    themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+}
+
+/* RTL LTR SWITCH */
+
+rtlBtn.onclick = () => {
+
+  const html = document.documentElement;
+
+  if(html.getAttribute('dir') === 'ltr'){
+
+    html.setAttribute('dir','rtl');
+    rtlBtn.innerHTML = 'LTR';
+
+  }else{
+
+    html.setAttribute('dir','ltr');
+    rtlBtn.innerHTML = 'RTL';
+  }
+}
+
+</script>
+
+</body>
+</html>

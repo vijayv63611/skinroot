@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkinRoot Luxury Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= BASE ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, sans-serif;
+}
+
+body{
+  background:linear-gradient(180deg,#f8f3ee,#ffffff);
+  overflow-x:hidden;
+  color:#1c1c1c;
+}
+
+/* ================= ANIMATION ================= */
+.fade{
+  opacity:0;
+  transform:translateY(60px);
+  animation:fadeUp 1.2s ease forwards;
+}
+
+.fade:nth-child(1){animation-delay:.1s;}
+.fade:nth-child(2){animation-delay:.2s;}
+.fade:nth-child(3){animation-delay:.3s;}
+.fade:nth-child(4){animation-delay:.4s;}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= FLOAT GLOW ================= */
+.glow{
+  position:fixed;
+  width:300px;
+  height:300px;
+  background:#2F6B4F;
+  filter:blur(140px);
+  opacity:0.12;
+  border-radius:50%;
+  z-index:-1;
+  animation: float 8s ease-in-out infinite;
+}
+
+.glow.one{top:10%;left:-100px;}
+.glow.two{bottom:10%;right:-100px;}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(40px);}
+}
+
+/* ================= HERO ================= */
+.hero{
+  text-align:center;
+  padding:120px 20px 60px;
+}
+
+.hero h1{
+  font-size:58px;
+  color:#2F6B4F;
+}
+
+.hero p{
+  color:#666;
+  margin-top:10px;
+}
+
+/* ================= SECTION LAYOUT ================= */
+.section{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:60px;
+  padding:80px 10%;
+  flex-wrap:wrap;
+}
+
+.section:nth-child(even){
+  flex-direction:row-reverse;
+}
+
+.section img{
+  width:420px;
+  height:360px;
+  object-fit:cover;
+  border-radius:25px;
+  transition:0.4s;
+}
+
+.section img:hover{
+  transform:scale(1.05);
+}
+
+.text{
+  max-width:500px;
+}
+
+.text h2{
+  font-size:38px;
+  color:#2F6B4F;
+}
+
+.text p{
+  color:#666;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+/* ================= PRICING ONLY (CARDS) ================= */
+.pricing{
+  text-align:center;
+  padding:80px 10%;
+}
+
+.pricing h2{
+  font-size:40px;
+  color:#2F6B4F;
+  margin-bottom:40px;
+}
+
+.cards{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:35px;
+}
+
+.card{
+  width:320px;
+  background:#fff;
+  padding:40px 25px;
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  transition:0.4s;
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+}
+
+.card h3{
+  color:#2F6B4F;
+  font-size:22px;
+}
+
+.price{
+  font-size:50px;
+  font-weight:700;
+  color:#2F6B4F;
+  margin:15px 0;
+}
+
+.card ul{
+  list-style:none;
+  margin:20px 0;
+}
+
+.card ul li{
+  margin:10px 0;
+  color:#555;
+}
+
+.popular{
+  border:2px solid #2F6B4F;
+  transform:scale(1.05);
+}
+
+.tag{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#2F6B4F;
+  color:#fff;
+  font-size:11px;
+  padding:5px 10px;
+  border-radius:20px;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.primary{
+  background:#2F6B4F;
+  color:#fff;
+}
+
+.secondary{
+  background:#E9DCCF;
+  color:#2F6B4F;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+/* ================= CTA ================= */
+.cta{
+  text-align:center;
+  padding:90px 20px;
+  background:#2F6B4F;
+  color:#fff;
+}
+
+.cta button{
+  margin-top:20px;
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#2F6B4F;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.cta button:hover{
+  transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- HERO -->
+<section class="hero fade">
+  <h1>SkinRoot Luxury Care</h1>
+  <p>Premium organic skincare for natural glowing beauty</p>
+</section>
+
+<!-- SECTION 1 -->
+<section class="section fade">
+  <img src="images/111.webp">
+  <div class="text">
+    <h2>Nature Powered Skincare</h2>
+<p>
+We combine herbal ingredients with modern skincare science to give your skin a natural glow without chemicals. 
+Our formula blends nature’s purity with advanced dermatological research for safe and effective results. 
+It deeply nourishes the skin while maintaining its natural balance and softness. 
+Designed to enhance radiance, improve texture, and reduce dullness over time. 
+Experience clean, chemical-free skincare that supports long-term skin health and beauty.
+</p>  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="section fade">
+  <img src="images/112.webp">
+  <div class="text">
+    <h2>Deep Skin Hydration</h2>
+<p>
+Our formulas deeply hydrate your skin layers to maintain softness, glow, and long-lasting freshness. 
+Enriched with natural moisture-locking ingredients, they help restore skin’s ideal hydration balance from within. 
+They improve skin texture by reducing dryness and flakiness over time. 
+Continuous use supports a healthy, plump, and naturally radiant complexion. 
+Experience all-day comfort with skin that feels smooth, refreshed, and revitalized.
+</p>  </div>
+</section>
+
+<!-- PRICING (ONLY CARDS) -->
+<section class="pricing fade">
+  <h2>Choose Your Plan</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Basic Care</h3>
+      <div class="price">$19</div>
+      <ul>
+        <li>Cleanser</li>
+        <li>Glow Pack</li>
+        <li>Daily Care</li>
+      </ul>
+      <button class="btn secondary">Select</button>
+    </div>
+
+    <div class="card popular">
+      <div class="tag">POPULAR</div>
+      <h3>Glow Pack</h3>
+      <div class="price">$39</div>
+      <ul>
+        <li>Vitamin Serum</li>
+        <li>Moisturizer</li>
+        <li>Protection Layer</li>
+      </ul>
+      <button class="btn primary">Select</button>
+    </div>
+
+    <div class="card">
+      <h3>Luxury Skin</h3>
+      <div class="price">$69</div>
+      <ul>
+        <li>Anti Aging Kit</li>
+        <li>Repair Serum</li>
+        <li>Derm Care</li>
+      </ul>
+      <button class="btn secondary">Select</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="section fade">
+  <img src="images/113.jfif">
+  <div class="text">
+    <h2>Glow Enhancement Formula</h2>
+<p>
+Boost natural glow with plant-based antioxidants that repair skin from inside. 
+Infused with nature-powered actives, it works at a cellular level to restore youthful texture, enhance brightness, and deliver a smooth, glass-like skin finish over time.
+</p>  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="section fade">
+  <img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6">
+  <div class="text">
+    <h2>Dermatologist Approved</h2>
+<p>
+Tested and approved by skin experts for safe and effective daily use. 
+Each formula is dermatologically evaluated to ensure maximum skin compatibility. 
+It is designed to deliver gentle care without causing irritation or dryness. 
+Suitable for all skin types, including sensitive skin, for everyday skincare routines. 
+Clinically trusted for consistent, visible, and healthy skin results.
+</p>  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta fade">
+  <h2>Start Your Skin Transformation Today</h2>
+  <button>Get Started</button>
+</section>
+
+</body>
+</html>

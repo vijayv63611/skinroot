@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkinRoot Organic Blog</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================
+   ROOT VARIABLES
+========================== */
+
+:root{
+    --primary:#2F6B4F;
+    --primary-dark:#1f4f38;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --text:#1e1e1e;
+    --text-light:#666;
+    --border:#e9ecef;
+    --shadow:0 15px 40px rgba(0,0,0,0.08);
+    --radius:20px;
+    --container:1200px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title span{
+    color:var(--primary);
+    font-weight:600;
+    text-transform:uppercase;
+}
+
+.section-title h2{
+    margin-top:10px;
+    font-size:2.3rem;
+}
+
+.hero-blog{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("images/h3.png");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    background:var(--primary);
+    color:#fff;
+    padding:10px 20px;
+    border-radius:50px;
+    margin-bottom:20px;
+}
+
+.hero-blog h1{
+    color:#fff;
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-blog p{
+    color:#f3f3f3;
+}
+
+.blog-meta{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    color:#fff;
+}
+
+.grid,
+.news-grid,
+.tips-grid,
+.ingredient-grid,
+.story-grid{
+    display:grid;
+    gap:30px;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.post-card,
+.news-card,
+.tip,
+.story-card,
+.ingredient-card,
+.article-card,
+.faq-item{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:var(--shadow);
+}
+
+.article-card{
+    padding:50px;
+}
+
+blockquote{
+    background:#f4f8f5;
+    border-left:5px solid var(--primary);
+    padding:20px;
+    margin:25px 0;
+    border-radius:12px;
+}
+
+.social-insights,
+.ingredients,
+.faq{
+    background:#f8faf8;
+}
+
+.ingredient-card{
+    text-align:center;
+}
+
+.ingredient-card h3{
+    color:var(--primary);
+}
+
+.story-card::before{
+    content:"★★★★★";
+    display:block;
+    margin-bottom:15px;
+}
+
+.related-posts .post-card{
+    text-align:center;
+}
+
+@media(max-width:768px){
+
+.hero-blog h1{
+    font-size:2.5rem;
+}
+
+section{
+    padding:70px 0;
+}
+
+.article-card{
+    padding:25px;
+}
+
+}
+.card-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.article-image{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:30px;
+}
+
+.post-card p,
+.news-card p,
+.story-card p,
+.ingredient-card p{
+    margin-top:12px;
+    color:#666;
+}
+
+.press-coverage{
+    background:#fafafa;
+}
+
+.press-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:30px;
+}
+
+.press-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid #eee;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.press-card:hover{
+    transform:translateY(-8px);
+}
+
+.press-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.press-content{
+    padding:25px;
+}
+
+.press-content span{
+    color:#2F6B4F;
+    font-weight:600;
+    text-transform:uppercase;
+    font-size:.8rem;
+}
+
+.press-content h3{
+    margin:15px 0;
+    line-height:1.4;
+}
+
+.press-content p{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.press-content a{
+    color:#2F6B4F;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:30px;
+}
+
+.news-image{
+    width:100%;
+    height:250px;
+    object-fit:contain;
+    background:#fff;
+    padding:10px;
+    border-radius:15px;
+    border:1px solid #e5e5e5;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 HERO -->
+<section class="hero-blog">
+    <div class="container">
+        <span class="badge">SkinRoot Organic Blog</span>
+
+        <h1>The Future of Organic Skincare & Natural Wellness</h1>
+
+        <p>
+            Explore skincare trends, ingredient guides,
+            customer stories, wellness tips and expert insights.
+        </p>
+
+        <div class="blog-meta">
+            <span>Published June 2026</span>
+            <span>•</span>
+            <span>10 Min Read</span>
+            <span>•</span>
+            <span>SkinRoot Editorial Team</span>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="featured-article">
+<div class="container">
+
+<div class="section-title">
+<span>Featured Story</span>
+<h2>Why Organic Skincare Is Transforming Beauty Worldwide</h2>
+</div>
+
+<div class="article-card">
+
+<img
+class="article-image"
+src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=80"
+alt="Organic Skincare">
+
+<p>
+The global skincare industry is witnessing a major transformation.
+Consumers today are actively searching for products that align with
+their health, sustainability, and wellness goals.
+</p>
+
+<p>
+Organic skincare products are formulated with carefully selected
+botanical ingredients that help nourish the skin naturally.
+Many consumers appreciate ingredient transparency and environmentally
+friendly manufacturing processes.
+</p>
+
+<blockquote>
+Healthy skin begins with healthy choices and consistent care.
+</blockquote>
+
+<p>
+As awareness grows, organic beauty brands continue to innovate,
+combining traditional botanical wisdom with modern skincare research.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="trending-posts">
+<div class="container">
+
+<div class="section-title">
+<span>Trending</span>
+<h2>Popular Articles</h2>
+</div>
+
+<div class="grid">
+
+<div class="post-card">
+
+<img
+class="card-image"
+src="images/b11.png"
+alt="Healthy Skin">
+
+<h3>5 Daily Habits For Healthy Skin</h3>
+
+<p>
+Simple daily habits like hydration, cleansing, and balanced nutrition
+can improve your skin's appearance and support long-term wellness.
+</p>
+
+</div>
+
+<div class="post-card">
+
+<img
+class="card-image"
+src="images/b5.jfif"
+alt="Natural Beauty">
+
+<h3>Natural Beauty Revolution</h3>
+
+<p>
+Consumers are increasingly choosing organic products because they
+value transparency, sustainability, and naturally inspired ingredients.
+</p>
+
+</div>
+
+<div class="post-card">
+
+<img
+class="card-image"
+src="images/hydration.webp"
+alt="Hydration">
+
+<h3>Hydration Guide</h3>
+
+<p>
+Maintaining proper hydration is one of the most important factors
+for supporting healthy, glowing skin.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="industry-news">
+<div class="container">
+
+<div class="section-title">
+<span>News</span>
+<h2>Organic Beauty Updates</h2>
+</div>
+
+<div class="news-grid">
+
+<div class="news-card">
+
+<img
+class="card-image"
+src="images/packaging.webp"
+alt="Sustainable Packaging">
+
+<h3>Sustainable Packaging</h3>
+
+<p>
+Eco-friendly packaging solutions continue gaining popularity as
+brands reduce waste and improve sustainability efforts.
+</p>
+
+</div>
+
+<div class="news-card">
+
+<img
+class="card-image"
+src="images/tra.webp"
+alt="Beauty Trends">
+
+<h3>Transparency Trends</h3>
+
+<p>
+Customers expect ingredient transparency and ethical sourcing
+throughout the skincare industry.
+</p>
+
+</div>
+
+<div class="news-card">
+
+<img
+class="card-image"
+src="images/bota.webp"
+alt="Botanical Innovation">
+
+<h3>Botanical Innovation</h3>
+
+<p>
+Researchers continue exploring plant-based ingredients that support
+modern skincare formulations.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="social-insights">
+<div class="container">
+
+<div class="section-title">
+<span>Social Trends</span>
+<h2>Online Skincare Conversations</h2>
+</div>
+
+<p>
+Millions of people share skincare routines,
+reviews and wellness journeys on social platforms.
+</p>
+
+</div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="expert-advice">
+<div class="container">
+
+<div class="section-title">
+<span>Expert Advice</span>
+<h2>Dermatologist Tips</h2>
+</div>
+
+<div class="tips-grid">
+
+<div class="tip">
+<h3>Know Your Skin Type</h3>
+<p>Choose products according to your skin needs.</p>
+</div>
+
+<div class="tip">
+<h3>Sun Protection</h3>
+<p>Protect skin daily with sunscreen.</p>
+</div>
+
+<div class="tip">
+<h3>Stay Consistent</h3>
+<p>Long-term routines produce better results.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="ingredients">
+<div class="container">
+
+<div class="section-title">
+<span>Ingredients</span>
+<h2>Nature's Best Ingredients</h2>
+</div>
+
+<div class="ingredient-grid">
+
+<div class="ingredient-card">
+
+<img
+class="card-image"
+src="images/Aloe.webp"
+alt="Aloe Vera">
+
+<h3>Aloe Vera</h3>
+
+<p>
+Known for soothing and hydration benefits, aloe vera remains one of
+the most trusted natural skincare ingredients.
+</p>
+
+</div>
+
+<div class="ingredient-card">
+
+<img
+class="card-image"
+src="images/tur.webp"
+alt="Turmeric">
+
+<h3>Turmeric</h3>
+
+<p>
+Turmeric has been used in traditional wellness practices for centuries.
+</p>
+
+</div>
+
+<div class="ingredient-card">
+
+<img
+class="card-image"
+src="images/neem.avif"
+alt="Neem">
+
+<h3>Neem</h3>
+
+<p>
+Neem continues to be widely recognized in natural skincare traditions.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- SECTION 8 -->
+<section class="stories">
+<div class="container">
+
+<div class="section-title">
+<span>Stories</span>
+<h2>Customer Experiences</h2>
+</div>
+
+<div class="story-grid">
+
+<div class="story-card">
+<h3>Wellness Journey</h3>
+<p>Customers report improved confidence and routines.</p>
+</div>
+
+<div class="story-card">
+<h3>Healthy Skin Transformation</h3>
+<p>Consistent skincare habits support positive changes.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- SECTION 9 -->
+<section class="faq">
+<div class="container">
+
+<div class="section-title">
+<span>FAQ</span>
+<h2>Frequently Asked Questions</h2>
+</div>
+
+<div class="faq-item">
+<h3>Why choose organic skincare?</h3>
+<p>Many users prefer natural ingredients and transparency.</p>
+</div>
+
+<div class="faq-item">
+<h3>How long before results appear?</h3>
+<p>Results vary depending on skin type and routine.</p>
+</div>
+
+</div>
+</section>
+
+
+<section class="press-coverage">
+<div class="container">
+
+<div class="section-title">
+<span>Media Coverage</span>
+<h2>SkinRoot Organic In The News</h2>
+<p>
+Discover how SkinRoot Organic is being recognized by media,
+industry experts, and wellness publications for its commitment
+to natural skincare and sustainable beauty.
+</p>
+</div>
+
+<div class="press-grid">
+
+<div class="press-card">
+
+<img src="images/news2.svg" alt="Newspaper Article">
+
+<div class="press-content">
+<span>The Daily Wellness</span>
+
+<h3>
+SkinRoot Organic Emerges As A Trusted Name In Natural Skincare
+</h3>
+
+<p>
+The publication highlighted SkinRoot Organic's dedication
+to clean ingredients, sustainable sourcing, and customer-focused
+wellness solutions.
+</p>
+
+<a href="#">Read Article</a>
+</div>
+
+</div>
+
+<div class="press-card">
+
+<img src="images/news2 (2).svg" alt="Magazine Article">
+
+<div class="press-content">
+<span>Beauty Business Weekly</span>
+
+<h3>
+Organic Beauty Brands Continue To Transform The Industry
+</h3>
+
+<p>
+SkinRoot Organic was featured among innovative brands driving
+the future of conscious skincare and wellness products.
+</p>
+
+<a href="#">Read Article</a>
+</div>
+
+</div>
+
+<div class="press-card">
+
+<img src="images/news1.svg" alt="Media Coverage">
+
+<div class="press-content">
+<span>Health & Wellness Times</span>
+
+<h3>
+Consumer Demand For Natural Skincare Reaches New Heights
+</h3>
+
+<p>
+Experts discussed how brands such as SkinRoot Organic are
+meeting growing demand for transparent and effective skincare.
+</p>
+
+<a href="#">Read Article</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+</body>
+</html>

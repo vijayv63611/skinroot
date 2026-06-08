@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Page 4</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --soft:#f4f6f7;
+  --text:#1b1b1b;
+  --muted:#555;
+  --primary:#1f7a4d;
+  --border:rgba(0,0,0,0.08);
+  --shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ================= SECTION ================= */
+section{
+  padding:90px 10%;
+}
+
+/* ================= HERO (DIFFERENT STYLE) ================= */
+.hero{
+    height: 100vh;
+  background:url("images/green-tea.webp");
+  text-align:center;
+  background-size:cover;
+    background-position:center;
+  padding:120px 10%;
+}
+
+.hero h1{
+  font-size:54px;
+  color:white;
+}
+
+.hero p{
+  max-width:700px;
+  margin:20px auto;
+  color:white;
+  line-height:1.8;
+}
+
+.hero button{
+  margin-top:20px;
+  padding:12px 25px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:8px;
+}
+
+/* ================= FULL WIDTH HIGHLIGHT BLOCK ================= */
+.highlight{
+  background:var(--soft);
+  padding:60px 10%;
+  border-left:6px solid var(--primary);
+  border-radius:10px;
+}
+
+.treatment-section {
+  padding: 60px 20px;
+  background: #f7f9f8;
+  font-family: Arial, sans-serif;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #1f3d2b;
+}
+
+/* steps container */
+.steps {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* each step */
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.step:hover {
+  transform: translateX(5px);
+}
+
+/* number circle */
+.circle {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  border-radius: 50%;
+  background: #2f6b4f;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* text */
+.step-content h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #2f2f2f;
+}
+
+.step-content p {
+  margin: 5px 0 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* ================= IMAGE LEFT TEXT RIGHT ================= */
+.split{
+  display:flex;
+  gap:50px;
+  align-items:center;
+}
+
+.split img{
+  width:50%;
+  border-radius:15px;
+  box-shadow:var(--shadow);
+}
+
+.split div{
+  flex:1;
+}
+
+h2{
+  font-size:36px;
+  margin-bottom:20px;
+  color:var(--primary);
+}
+
+p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* ================= BANNER CARDS (NEW STYLE) ================= */
+.banner-card{
+  background:var(--soft);
+  padding:30px;
+  border-radius:15px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+
+/* ================= IMAGE STRIP ================= */
+.image-strip{
+  display:flex;
+  gap:15px;
+}
+
+.image-strip img{
+  width:33%;
+  border-radius:12px;
+  height:200px;
+  object-fit:cover;
+}
+.offer-section {
+  padding: 60px 20px;
+  background: #f4f7f5;
+  font-family: Arial, sans-serif;
+}
+
+.offer-box {
+  max-width: 900px;
+  margin: auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border-left: 6px solid #2f6b4f;
+}
+
+.offer-box h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  color: #1f3d2b;
+  text-align: center;
+}
+
+.offer-box p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #555;
+  text-align: justify;
+}
+
+/* ================= CTA ================= */
+.cta{
+  text-align:center;
+  background:linear-gradient(120deg,#eaf6f0,#fff);
+  padding:80px;
+  border-radius:15px;
+}
+
+.cta button{
+  margin-top:15px;
+  padding:12px 25px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+}
+.testimonial-section{
+  background:#f5f7f8;
+  padding:80px 10%;
+}
+
+.testimonial-wrap{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  margin-top:40px;
+}
+
+.testimonial-card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.08);
+  border-radius:16px;
+  padding:25px;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+  transition:0.3s;
+}
+
+.testimonial-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+.testimonial-card p{
+  color:#555;
+  line-height:1.7;
+  margin-top:10px;
+}
+
+.testimonial-card h4{
+  margin-top:15px;
+  color:#1f7a4d;
+}
+
+.quote{
+  font-size:40px;
+  color:#1f7a4d;
+  opacity:0.3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 HERO -->
+<section class="hero">
+  <h1>Transform Your Skin with Expert Care</h1>
+  <p>
+    Advanced dermatology treatments designed with precision, safety, and long-lasting results.
+    We focus on deep skin healing, not just surface beauty.
+  </p>
+  <button>Book Consultation</button>
+</section>
+
+<!-- 2 HIGHLIGHT -->
+<section>
+  <div class="highlight">
+    <h2>Our Mission</h2>
+    <p>
+      We aim to deliver medically trusted skincare solutions that improve skin health naturally.
+      Every treatment is personalized and scientifically designed for maximum effectiveness.
+    </p>
+  </div>
+</section>
+
+<!-- 3 SPLIT SECTION -->
+<section class="split">
+  <img src="images/skin.jpg">
+  <div>
+    <h2>Professional Dermatology Care</h2>
+    <p>
+      Our clinic uses advanced technology to diagnose and treat all skin conditions effectively.
+      From acne to aging, we provide complete solutions for all skin concerns.
+    </p>
+    <p>
+      Every patient receives a customized treatment plan based on detailed analysis and skin type.
+    </p>
+  </div>
+</section>
+
+<!-- 4 STEPS FLOW (NEW PATTERN) -->
+<section class="treatment-section">
+  <h2 class="section-title">How We Treat Your Skin</h2>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="circle">1</div>
+      <div class="step-content">
+        <h3>Skin Diagnosis</h3>
+        <p>We analyze your skin condition using advanced tools.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="circle">2</div>
+      <div class="step-content">
+        <h3>Expert Consultation</h3>
+        <p>Dermatologists understand your concerns deeply.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="circle">3</div>
+      <div class="step-content">
+        <h3>Personalized Plan</h3>
+        <p>We create a treatment plan based on your skin needs.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="circle">4</div>
+      <div class="step-content">
+        <h3>Treatment Session</h3>
+        <p>Safe and effective dermatology procedures are performed.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 5 IMAGE STRIP -->
+<section>
+  <h2 style="text-align:center;">Treatment Results</h2>
+  <div class="image-strip">
+    <img src="images/Skin-treat.jpg">
+    <img src="images/ba.webp">
+    <img src="images/ba1.webp">
+  </div>
+</section>
+
+<!-- 6 BANNER CARD -->
+<section>
+  <div class="banner-card">
+    <h2>Why Patients Trust Us</h2>
+    <p>
+  We provide safe, certified, and result-driven skincare solutions designed to improve your skin health naturally and effectively. 
+  Our treatments are backed by advanced dermatological research and modern technology, ensuring visible and long-lasting results. 
+  Thousands of patients trust us for professional care, personalized treatment plans, and consistent skin improvement across various skin types and conditions. 
+  We focus on delivering gentle yet powerful solutions that restore confidence, enhance natural glow, and support overall skin wellness.
+</p>
+  </div>
+</section>
+
+<!-- 7 SERVICES TEXT BLOCK -->
+<section class="offer-section">
+  <div class="offer-box">
+    <h2>What We Offer</h2>
+
+    <p>
+      We offer a complete range of advanced dermatology and skincare solutions including anti-aging treatments that restore youthful firmness,
+      targeted acne therapies that reduce breakouts and prevent future flare-ups, and skin brightening procedures that enhance natural glow.
+      Our pigmentation removal treatments effectively reduce dark spots, uneven tone, and discoloration for clearer skin. We also provide
+      deep hydration therapy to rejuvenate dry and dull skin, along with modern laser treatments for precise and long-lasting results.
+      In addition, our advanced facial rejuvenation services are designed to improve skin texture, elasticity, and overall radiance,
+      helping you achieve healthier, smoother, and more confident-looking skin.
+    </p>
+  </div>
+</section>
+
+<!-- 8 TESTIMONIAL -->
+<section class="testimonial-section">
+
+  <h2 style="text-align:center;">Client Feedback</h2>
+
+  <div class="testimonial-wrap">
+
+    <div class="testimonial-card">
+      <div class="quote">❝</div>
+      <p>
+        This clinic completely changed my skin health. The results are long-lasting and very natural.
+        Highly recommended for anyone struggling with skin issues.
+      </p>
+      <h4>— Priya S</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote">❝</div>
+      <p>
+        Excellent service and professional doctors. My acne reduced within weeks and my skin feels healthier.
+      </p>
+      <h4>— Rahul K</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote">❝</div>
+      <p>
+        Very clean clinic, modern equipment, and friendly staff. The results exceeded my expectations.
+      </p>
+      <h4>— Ananya M</h4>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 9 CTA -->
+<section>
+  <div class="cta">
+    <h2>Start Your Skin Transformation Today</h2>
+    <p>Book your appointment and get expert dermatology care.</p>
+    <button>Get Started</button>
+  </div>
+</section>
+
+</body>
+</html>

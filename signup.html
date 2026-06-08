@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - SkinRoot</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+:root{
+--primary:#2F6B4F;
+--bg:#f5f7f6;
+--card:#ffffff;
+--text:#1c1c1c;
+--border:#e5e5e5;
+--shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+body.dark{
+--bg:#121212;
+--card:#1d1d1d;
+--text:#ffffff;
+--border:#333;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+height:100vh;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:15px;
+transition:.3s;
+}
+
+/* TOP ICONS */
+
+.top-icons{
+position:fixed;
+top:15px;
+right:15px;
+display:flex;
+gap:10px;
+}
+
+.top-icons button{
+width:40px;
+height:40px;
+border:none;
+border-radius:50%;
+background:var(--card);
+color:var(--text);
+cursor:pointer;
+box-shadow:var(--shadow);
+}
+
+/* CARD */
+
+.auth-card{
+width:100%;
+max-width:700px;
+background:var(--card);
+padding:22px;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+/* LOGO */
+
+.auth-logo{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+margin-bottom:15px;
+}
+
+.logo-icon{
+width:42px;
+height:42px;
+border-radius:50%;
+background:var(--primary);
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+}
+
+.logo-text h2{
+color:var(--primary);
+font-size:22px;
+}
+
+.logo-text span{
+font-size:10px;
+letter-spacing:2px;
+color:var(--text);
+}
+
+/* TITLE */
+
+.auth-card h1{
+font-size:1.7rem;
+margin-bottom:4px;
+}
+
+.auth-card p{
+font-size:.85rem;
+margin-bottom:15px;
+}
+
+/* FORM GRID */
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.input-group label{
+display:block;
+font-size:13px;
+margin-bottom:5px;
+font-weight:500;
+}
+
+.input-group input{
+width:100%;
+height:42px;
+padding:0 12px;
+border:1px solid var(--border);
+border-radius:10px;
+background:transparent;
+color:var(--text);
+outline:none;
+}
+
+.password-box{
+position:relative;
+}
+
+.password-box i{
+position:absolute;
+right:12px;
+top:37px;
+cursor:pointer;
+font-size:13px;
+}
+
+/* FULL WIDTH */
+
+.full-width{
+grid-column:1 / -1;
+}
+
+/* TERMS */
+
+.terms{
+display:flex;
+gap:8px;
+font-size:12px;
+align-items:flex-start;
+margin:10px 0;
+}
+
+.terms a{
+color:var(--primary);
+text-decoration:none;
+}
+
+/* BUTTON */
+
+.auth-btn{
+width:100%;
+height:42px;
+border:none;
+border-radius:10px;
+background:var(--primary);
+color:#fff;
+font-weight:600;
+cursor:pointer;
+}
+
+/* DIVIDER */
+
+.divider{
+text-align:center;
+margin:12px 0;
+position:relative;
+font-size:12px;
+}
+
+.divider::before{
+content:'';
+position:absolute;
+left:0;
+top:50%;
+width:100%;
+height:1px;
+background:var(--border);
+}
+
+.divider span{
+background:var(--card);
+padding:0 10px;
+position:relative;
+}
+
+/* SOCIAL */
+
+.social-buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.social-buttons button{
+height:42px;
+border:1px solid var(--border);
+background:transparent;
+border-radius:10px;
+cursor:pointer;
+color:var(--text);
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+/* FOOTER */
+
+.auth-footer{
+margin-top:12px;
+text-align:center;
+font-size:13px;
+}
+
+.auth-footer a{
+color:var(--primary);
+text-decoration:none;
+font-weight:600;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+body{
+overflow:auto;
+height:auto;
+min-height:100vh;
+}
+
+.auth-card{
+max-width:450px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.social-buttons{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="top-icons">
+<button id="rtlBtn"><i class="fa-solid fa-language"></i></button>
+<button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+</div>
+
+<div class="auth-card">
+
+<a href="index.html" class="auth-logo">
+<div class="logo-icon">
+<i class="fa-solid fa-leaf"></i>
+</div>
+
+<div class="logo-text">
+<h2>SkinRoot</h2>
+<span>ORGANIC CARE</span>
+</div>
+</a>
+
+<h1>Create Account</h1>
+<p>Join SkinRoot and start your organic beauty journey.</p>
+
+<form>
+
+<div class="form-grid">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" placeholder="Enter full name">
+</div>
+
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" placeholder="Enter email">
+</div>
+
+<div class="input-group password-box full-width">
+<label>Password</label>
+<input type="password" id="password" placeholder="Create password">
+<i class="fa-solid fa-eye" id="togglePassword"></i>
+</div>
+
+</div>
+
+<div class="terms">
+<input type="checkbox">
+<span>
+I agree to the
+<a href="#">Terms</a> &
+<a href="#">Privacy Policy</a>
+</span>
+</div>
+
+<button class="auth-btn">
+Create Account
+</button>
+
+</form>
+
+<div class="divider">
+<span>OR</span>
+</div>
+
+<div class="social-buttons">
+
+<button>
+<i class="fa-brands fa-google"></i>
+Google
+</button>
+
+<button>
+<i class="fa-brands fa-apple"></i>
+Apple
+</button>
+
+</div>
+
+<div class="auth-footer">
+Already have an account?
+<a href="login.html">Login</a>
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("themeBtn").onclick=()=>{
+document.body.classList.toggle("dark");
+};
+
+document.getElementById("rtlBtn").onclick=()=>{
+document.documentElement.dir=
+document.documentElement.dir==="rtl"?"ltr":"rtl";
+};
+
+const password=document.getElementById("password");
+const toggle=document.getElementById("togglePassword");
+
+toggle.onclick=()=>{
+if(password.type==="password"){
+password.type="text";
+toggle.classList.replace("fa-eye","fa-eye-slash");
+}else{
+password.type="password";
+toggle.classList.replace("fa-eye-slash","fa-eye");
+}
+};
+
+</script>
+
+</body>
+</html>
